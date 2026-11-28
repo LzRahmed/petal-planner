@@ -232,6 +232,17 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
 .ev-rewards .fcard { background: rgba(0, 0, 0, .25); padding: 6px 10px; }
 .ev-rewards .fcard b { color: #ffd1a1; }
 [data-char="odyssey"] .char-bunny, [data-char="odyssey"] .char-odyssey { display: inline; }
+[data-char="comet"] .char-comet, [data-char="santa_zozo"] .char-him, [data-char="santa_zozo"] .char-santa_zozo { display: inline; }
+[data-outfit="santa"] .outfit-santa, [data-outfit="antlers"] .outfit-antlers, [data-outfit="elf"] .outfit-elf, [data-outfit="earmuffs"] .outfit-earmuffs { display: inline; }
+[data-suit="sweater"] .suit-sweater, [data-suit="santa"] .suit-santa { display: inline; }
+[data-suit="santa"] .outfit, [data-char="santa_zozo"] .outfit { display: none !important; }
+.xsig { display: none; }
+[data-xmas="1"][data-suit=""] .xsig { display: inline; }
+[data-char="santa_zozo"] .xsig, [data-char="odyssey"] .xsig { display: none !important; }
+#pet.unwrap .prop-present { display: inline; }
+#pet.unwrap #petBody { animation: hop .45s ease-in-out infinite; }
+#pet.unwrap .prop-present { transform-box: view-box; transform-origin: 40px 64px; animation: giftShake .3s ease-in-out infinite; }
+@keyframes giftShake { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
 .suit, .prop { display: none; }
 [data-suit="writer"] .suit-writer, [data-suit="greek"] .suit-greek, [data-suit="captain"] .suit-captain { display: inline; }
 [data-suit="writer"] .outfit, [data-suit="greek"] .outfit, [data-suit="captain"] .outfit, [data-char="odyssey"] .outfit, [data-suit="greek"] .sig-head, [data-suit="captain"] .sig-head { display: none !important; }
@@ -246,12 +257,40 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
 @keyframes lunge { 50% { transform: translateX(3px) rotate(3deg); } }
 @keyframes quill { 0%, 100% { transform: rotate(-6deg) translateX(0); } 50% { transform: rotate(6deg) translateX(-3px); } }
 .gamebox { position: relative; height: 440px; border-radius: 20px; overflow: hidden; background: linear-gradient(#1d2f6a, #2f5fa8 55%, #3a8fd0); touch-action: none; user-select: none; }
+.towerbox { background: linear-gradient(#0f2a3a, #1f4a5c 60%, #2d6a74); }
+.towerbox .gplayer .petprev { width: 56px; height: 56px; }
 .gamebox canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gamebox .gplayer { position: absolute; bottom: 26px; left: 0; width: 76px; height: 76px; pointer-events: none; }
 .gamebox .gplayer .petprev { width: 76px; height: 76px; padding: 0; }
 .gamebox .ghud { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; color: #fff; font: 800 18px var(--body); text-shadow: 0 2px 4px rgba(0, 0, 0, .4); pointer-events: none; }
 .gamebox .gover { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; background: rgba(10, 20, 50, .55); }
 .gamebox .gover b { font: 900 30px var(--display); display: block; }
+:root[data-xmas="1"] {
+  --bg: #13241c; --surface: #1c3328; --fg: #fff6ec; --muted: #b9cbbf; --line: #2f4a3c;
+  --accent: #e0403a; --accent-ink: #fff; --accent-soft: #3d2a26; --warn: #fdba74;
+  --p0-bg: #4a2a2a; --p0-ink: #ffd6d6; --p1-bg: #2f3557; --p1-ink: #dfe3ff; --p2-bg: #23465a; --p2-ink: #d3eefb; --p3-bg: #57491c; --p3-ink: #fff0bf;
+  --p4-bg: #24503a; --p4-ink: #d3f0e0; --p5-bg: #5a3a22; --p5-ink: #ffdcc8; --p6-bg: #4f2a3f; --p6-ink: #fbdcee; --p7-bg: #3a4a24; --p7-ink: #e2ecd0;
+  --paper: #23392e; --tape: rgba(224, 64, 58, .5); --tape2: rgba(242, 193, 78, .5); --tape3: rgba(120, 200, 140, .5);
+  --shadow: 0 6px 18px rgba(0, 0, 0, .5);
+}
+:root[data-xmas="1"] body { background: radial-gradient(ellipse at top, #1f3a2c, var(--bg) 60%); background-attachment: fixed; }
+:root[data-xmas="1"] .card { box-shadow: 0 0 0 1px rgba(242, 193, 78, .14), var(--shadow); }
+:root[data-xmas="1"] h1::after { content: " 🎄"; }
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+#snow span { position: absolute; top: -30px; color: #fff; opacity: .8; animation: snowfall linear infinite; }
+@keyframes snowfall { to { transform: translate(30px, 105vh) rotate(360deg); } }
+#snow .lights { position: absolute; left: 0; right: 0; top: 0; height: 26px; border-top: 2px solid #2a4a2a; }
+#snow .lights i { position: absolute; top: 6px; width: 9px; height: 13px; border-radius: 50% 50% 45% 45%; animation: twinkleB 1.6s ease-in-out infinite; box-shadow: 0 0 8px currentColor; }
+@keyframes twinkleB { 50% { opacity: .35; } }
+#xmBtn { position: fixed; right: 16px; bottom: 116px; width: 60px; height: 60px; border-radius: 50%; border: 3px solid #f2c14e; background: radial-gradient(circle at 35% 30%, #4caf50, #1b5e20 70%); font-size: 30px; cursor: pointer; z-index: 45; animation: xmPulse 2s infinite; }
+#xmBtn .evn { position: absolute; top: -4px; right: -4px; background: #e53935; color: #fff; font: 800 12px var(--body); border-radius: 99px; padding: 1px 6px; }
+@keyframes xmPulse { 70% { box-shadow: 0 0 0 14px rgba(242, 193, 78, 0); } 0% { box-shadow: 0 0 0 0 rgba(242, 193, 78, .6); } }
+#evBtn ~ #xmBtn { bottom: 186px; }
+.xm-hero { background: linear-gradient(135deg, #8b1a1a, #1b5e20 75%); color: #fff6ec; border: 0; position: relative; overflow: hidden; }
+.xm-hero h2 { color: #ffe08a; }
+.xm-hero .spark { position: absolute; font-size: 22px; animation: twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+.xm-hero .ev-rewards .fcard { background: rgba(0, 0, 0, .25); }
+.xm-hero .ev-rewards .fcard b { color: #ffe08a; }
 .moment-hero { background: linear-gradient(135deg, #fff0e0, #ffe0ec); color: #5a2a48; border: 0; }
 .moment-hero h2, .moment-hero .note { color: #6a2a45; }
 .moms { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
@@ -553,6 +592,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
         <g class="char char-him"><ellipse class="foot foot-l" cx="31" cy="73.5" rx="7" ry="3.8" fill="#2a2730" stroke="#0b0a0c" stroke-width="2.2"/><ellipse class="foot foot-r" cx="49" cy="73.5" rx="7" ry="3.8" fill="#2a2730" stroke="#0b0a0c" stroke-width="2.2"/><path d="M28 47 L52 47 Q58 60 58 73 Q40 78 22 73 Q22 60 28 47 Z" fill="#1d1b20" stroke="#0b0a0c" stroke-width="2.4" stroke-linejoin="round"/><path d="M34 47 L40 61 L46 47 Z" fill="#2c2a31"/><path d="M34 47 L37.5 58 L30.5 52 Z M46 47 L42.5 58 L49.5 52 Z" fill="#26232a" stroke="#0b0a0c" stroke-width=".9" stroke-linejoin="round"/><circle cx="40" cy="64" r=".95" fill="#5a5660"/><circle cx="40" cy="69" r=".95" fill="#5a5660"/><g class="arm arm-l"><ellipse cx="25" cy="62.5" rx="3.7" ry="4" fill="#e6b48a" stroke="#8a5634" stroke-width="1.8"/><ellipse cx="27.5" cy="55" rx="5.2" ry="6" fill="#1d1b20" stroke="#0b0a0c" stroke-width="2.2"/><g class="acc-bracelet"><ellipse cx="25.2" cy="59.4" rx="3.8" ry="1.4" fill="none" stroke="#b9b0b8" stroke-width="2.6"/><ellipse cx="25.2" cy="59.4" rx="3.8" ry="1.4" fill="none" stroke="#ffffff" stroke-width="1.5"/><path d="M25.20 59.00 L25.70 60.31 L27.10 60.38 L26.01 61.26 L26.38 62.62 L25.20 61.85 L24.02 62.62 L24.39 61.26 L23.30 60.38 L24.70 60.31 Z" fill="#ffffff" stroke="#a9a0a8" stroke-width=".5" stroke-linejoin="round"/></g></g><g class="arm arm-r"><ellipse cx="55" cy="62.5" rx="3.7" ry="4" fill="#e6b48a" stroke="#8a5634" stroke-width="1.8"/><ellipse cx="52.5" cy="55" rx="5.2" ry="6" fill="#1d1b20" stroke="#0b0a0c" stroke-width="2.2"/></g></g>
         <g class="char char-boo"><path d="M40 12 Q17 12 17 40 L17 66 Q21 72 25 66 Q29 72 33 66 Q37 72 40 66 Q43 72 47 66 Q51 72 55 66 Q59 72 63 66 L63 40 Q63 12 40 12 Z" fill="#fbfaff" stroke="#b9b2d6" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 56 Q40 62 56 56" stroke="#e9e4f7" stroke-width="3" fill="none"/><g class="arm arm-l"><ellipse cx="18" cy="48" rx="4" ry="6" fill="#fbfaff" stroke="#b9b2d6" stroke-width="2" transform="rotate(30 18 48)"/></g><g class="arm arm-r"><ellipse cx="62" cy="48" rx="4" ry="6" fill="#fbfaff" stroke="#b9b2d6" stroke-width="2" transform="rotate(-30 62 48)"/></g><ellipse cx="28" cy="44" rx="3.6" ry="2.4" fill="#ffb3c6" opacity=".75"/><ellipse cx="52" cy="44" rx="3.6" ry="2.4" fill="#ffb3c6" opacity=".75"/></g>
         <g class="char char-odyssey"><path d="M27 47 L53 47 Q57 56 55 66 Q40 70 25 66 Q23 56 27 47 Z" fill="#c88a3a" stroke="#7a4a14" stroke-width="2"/><path d="M33 52 q7 3 14 0 M34 58 q6 2 12 0 M40 51 v13" stroke="#9a6224" stroke-width="1.3" fill="none"/><rect x="26.0" y="65" width="4" height="9" rx="1" fill="#7a4a24" stroke="#4a2a12" stroke-width=".6"/><rect x="30.6" y="65" width="4" height="9" rx="1" fill="#7a4a24" stroke="#4a2a12" stroke-width=".6"/><rect x="35.2" y="65" width="4" height="9" rx="1" fill="#7a4a24" stroke="#4a2a12" stroke-width=".6"/><rect x="39.8" y="65" width="4" height="9" rx="1" fill="#7a4a24" stroke="#4a2a12" stroke-width=".6"/><rect x="44.4" y="65" width="4" height="9" rx="1" fill="#7a4a24" stroke="#4a2a12" stroke-width=".6"/><rect x="49.0" y="65" width="4" height="9" rx="1" fill="#7a4a24" stroke="#4a2a12" stroke-width=".6"/><rect x="53.599999999999994" y="65" width="4" height="9" rx="1" fill="#7a4a24" stroke="#4a2a12" stroke-width=".6"/><ellipse cx="24" cy="50" rx="7.5" ry="5.4" fill="#c88a3a" stroke="#7a4a14" stroke-width="1.8"/><ellipse cx="56" cy="50" rx="7.5" ry="5.4" fill="#c88a3a" stroke="#7a4a14" stroke-width="1.8"/><path d="M19 50 q5 -3 10 0 M51 50 q5 -3 10 0" stroke="#e8b26a" stroke-width="1" fill="none"/></g><g class="suit suit-writer"><path d="M28 47 L52 47 Q57 52 58 60 L60 75 L55 76 L53 60 Q47 63 40 63 Q33 63 27 60 L25 76 L20 75 L22 60 Q23 52 28 47 Z" fill="#4a2f22" stroke="#24150e" stroke-width="1.8" stroke-linejoin="round"/><path d="M34.5 48 L45.5 48 L45.5 61 L40 64 L34.5 61 Z" fill="#c8a46a" stroke="#7a5a2a" stroke-width="1"/><circle cx="40" cy="54" r=".8" fill="#5a4020"/><circle cx="40" cy="57.5" r=".8" fill="#5a4020"/><circle cx="40" cy="61" r=".8" fill="#5a4020"/><path d="M34.5 48 L37.5 57 L31 52 Z M45.5 48 L42.5 57 L49 52 Z" fill="#3a2419" stroke="#24150e" stroke-width=".8" stroke-linejoin="round"/><path d="M41 59.5 q3 3 5 1" stroke="#e0b84a" stroke-width=".9" fill="none"/><circle cx="46.4" cy="60.4" r="1" fill="#e0b84a"/><path d="M35 46 Q40 44 45 46 Q46 50 40 52 Q34 50 35 46 Z M38.5 51 L40 56 L41.5 51 Z" fill="#fffdf6" stroke="#cfc8b8" stroke-width=".8"/><path d="M49.5 57 Q51 47 56 39 Q55 48 50.5 57 Z" fill="#fffdf6" stroke="#b9b2a2" stroke-width=".7"/><path d="M50 57 L55.4 40" stroke="#8a8274" stroke-width=".5"/></g><g class="suit suit-greek"><path d="M28 47 L52 47 Q56 56 56 66 Q40 69 24 66 Q24 56 28 47 Z" fill="#fbf7ee" stroke="#d8cfb8" stroke-width="1.6"/><path d="M30 47 Q40 56 52 66" stroke="#e6dcc4" stroke-width="1.6" fill="none"/><path d="M24.5 64.5 Q40 67.5 55.5 64.5" stroke="#d4a017" stroke-width="2.2" fill="none"/><path d="M27 56 Q40 58 53 56" stroke="#d4a017" stroke-width="1.8" fill="none"/><circle cx="31" cy="48.5" r="1.8" fill="#d4a017"/><circle cx="49" cy="48.5" r="1.8" fill="#d4a017"/></g><g class="suit suit-captain"><path d="M28 47 L52 47 Q56 56 56 66 Q40 69 24 66 Q24 56 28 47 Z" fill="#1f2f5a" stroke="#0e1830" stroke-width="1.6"/><path d="M34 47 L40 53 L46 47" stroke="#fafafa" stroke-width="2" fill="none"/><circle cx="36" cy="55" r="1.1" fill="#f2c14e"/><circle cx="36" cy="59.5" r="1.1" fill="#f2c14e"/><circle cx="36" cy="64" r="1.1" fill="#f2c14e"/><circle cx="44" cy="55" r="1.1" fill="#f2c14e"/><circle cx="44" cy="59.5" r="1.1" fill="#f2c14e"/><circle cx="44" cy="64" r="1.1" fill="#f2c14e"/><ellipse cx="27" cy="49" rx="4.8" ry="2.1" fill="#f2c14e" stroke="#b88a1c" stroke-width=".8"/><ellipse cx="53" cy="49" rx="4.8" ry="2.1" fill="#f2c14e" stroke="#b88a1c" stroke-width=".8"/><path d="M23 51 v2 M25 51.4 v2 M27 51.6 v2 M29 51.4 v2 M31 51 v2 M49 51 v2 M51 51.4 v2 M53 51.6 v2 M55 51.4 v2 M57 51 v2" stroke="#e0b84a" stroke-width=".8"/></g>
+        <g class="suit suit-sweater"><path d="M28 47 L52 47 Q56 56 56 66 Q40 69 24 66 Q24 56 28 47 Z" fill="#c62828" stroke="#7f1010" stroke-width="1.6"/><path d="M25.5 58.5 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M25.5 61.5 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6 l3 -2.6 l3 2.6" stroke="#2e9e4f" stroke-width="1.4" fill="none"/><path d="M40 48.6 L44 54.6 L36 54.6 Z" fill="#2e9e4f"/><circle cx="40" cy="48.2" r=".9" fill="#f2c14e"/><path d="M30 51 l1.6 1.6 M31.6 51 l-1.6 1.6 M48.4 51 l1.6 1.6 M50 51 l-1.6 1.6" stroke="#fff" stroke-width=".7"/><path d="M25 64.5 Q40 67.5 55 64.5" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.2 1.4" fill="none"/></g><g class="suit suit-santa char char-santa_zozo"><path d="M28 47 L52 47 Q56 56 56 66 Q40 69 24 66 Q24 56 28 47 Z" fill="#d62828" stroke="#8b1414" stroke-width="1.6"/><rect x="37.6" y="47" width="4.8" height="19" rx="2" fill="#fff"/><path d="M24.6 64 Q40 68.4 55.4 64 L55.6 67 Q40 71 24.4 67 Z" fill="#fff"/><rect x="24.5" y="56.5" width="31" height="3.6" fill="#1b1b1b"/><rect x="37.4" y="55.8" width="5.2" height="5" rx="1" fill="none" stroke="#f2c14e" stroke-width="1.2"/></g><g class="xsig"><path d="M27 47 Q40 53 53 47 L53 51 Q40 57 27 51 Z" fill="#d62828" stroke="#8b1414" stroke-width="1"/><path d="M31 48.5 v4 M36 50 v4 M41 50.6 v4 M46 50 v4 M50 48.6 v3.6" stroke="#fff" stroke-width="1.6"/><path d="M47 51 L51 63 L45.5 63 Z" fill="#d62828" stroke="#8b1414" stroke-width="1"/><path d="M47.4 55 h3 M47.8 59 h3" stroke="#2e9e4f" stroke-width="1.4"/></g><g class="char char-comet"><path d="M50 69 q6 -2 6 -7" stroke="#f2dcc0" stroke-width="4" fill="none" stroke-linecap="round"/><g class="ear ear-l"><path d="M22 27 Q12 22 9 26 Q14 31 23 31 Z" fill="#9a6a3e" stroke="#5a3a1e" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 28 Q14 26 12.5 27 Q15 29.5 20 29.6 Z" fill="#f4b6c4"/></g><g class="ear ear-r"><path d="M58 27 Q68 22 71 26 Q66 31 57 31 Z" fill="#9a6a3e" stroke="#5a3a1e" stroke-width="1.6" stroke-linejoin="round"/><path d="M60 28 Q66 26 67.5 27 Q65 29.5 60 29.6 Z" fill="#f4b6c4"/></g><ellipse class="foot foot-l" cx="33" cy="74" rx="5.5" ry="3.6" fill="#3a2414" stroke="#1a0f08" stroke-width="1.6"/><ellipse class="foot foot-r" cx="47" cy="74" rx="5.5" ry="3.6" fill="#3a2414" stroke="#1a0f08" stroke-width="1.6"/><path d="M30 48 Q24 61 27 73 Q40 77 53 73 Q56 61 50 48 Z" fill="#9a6a3e" stroke="#5a3a1e" stroke-width="2.2" stroke-linejoin="round"/><path d="M35 50 Q40 69 45 50 Z" fill="#f2dcc0"/><circle cx="31" cy="60" r=".9" fill="#f2dcc0"/><circle cx="49" cy="58" r=".9" fill="#f2dcc0"/><circle cx="32.5" cy="66" r=".8" fill="#f2dcc0"/><circle cx="48" cy="65" r=".8" fill="#f2dcc0"/><g class="arm arm-l"><ellipse cx="33" cy="64" rx="3.6" ry="7.4" fill="#9a6a3e" stroke="#5a3a1e" stroke-width="2"/><ellipse cx="33" cy="70.4" rx="3" ry="1.8" fill="#3a2414"/></g><g class="arm arm-r"><ellipse cx="47" cy="64" rx="3.6" ry="7.4" fill="#9a6a3e" stroke="#5a3a1e" stroke-width="2"/><ellipse cx="47" cy="70.4" rx="3" ry="1.8" fill="#3a2414"/></g></g>
         <path id="petStrap" class="bag-only" d="M46 50 q7 7 8 17" stroke="#f08fae" stroke-width="3.4" fill="none" stroke-linecap="round"/>
         <g class="sail-only"><path d="M29 48.5 L51 48.5 L47 58 L40 53 L33 58 Z" fill="#2f5fa8" stroke="#1d3c6e" stroke-width="1.6" stroke-linejoin="round"/><path d="M31 51 L49 51" stroke="#fffafa" stroke-width="1.4"/><path d="M38 54 l2 3 l2 -3 Z" fill="#e5484d"/></g>
         <g class="sleep-only blanket"><path d="M12 56 Q40 49 68 56 L70 79 Q40 83 10 79 Z" fill="#f7a8c0" stroke="#c9718e" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 61 Q40 54 69 61" stroke="#fff4f7" stroke-width="3" fill="none"/><path d="M24 68 h4 M40 70 h4 M56 68 h4 M32 75 h4 M48 75 h4" stroke="#fff4f7" stroke-width="2.4" stroke-linecap="round"/></g>
@@ -595,10 +635,12 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
           <path d="M38.6 41.2 h2.8 l-1.4 1.6 Z" fill="#f6a3bd"/>
         </g>
         <g class="char char-him"><ellipse cx="20.8" cy="37.5" rx="3" ry="4.2" fill="#e6b48a" stroke="#8a5634" stroke-width="1.8"/><ellipse cx="59.2" cy="37.5" rx="3" ry="4.2" fill="#e6b48a" stroke="#8a5634" stroke-width="1.8"/><ellipse cx="40" cy="35" rx="19.5" ry="16.5" fill="#e6b48a" stroke="#8a5634" stroke-width="2.4"/><path d="M21.4 34.5 Q20.8 27 24.6 23 L26 31 Z M58.6 34.5 Q59.2 27 55.4 23 L54 31 Z" fill="#2a1d17" opacity=".45"/><circle cx="26" cy="22" r="5" fill="#2a1d17"/><circle cx="31" cy="17.5" r="5.5" fill="#2a1d17"/><circle cx="37" cy="15.5" r="5.6" fill="#2a1d17"/><circle cx="43" cy="15.5" r="5.6" fill="#2a1d17"/><circle cx="49" cy="17.5" r="5.5" fill="#2a1d17"/><circle cx="54" cy="22" r="5" fill="#2a1d17"/><circle cx="40" cy="19.5" r="6" fill="#2a1d17"/><circle cx="29.5" cy="24.5" r="4" fill="#2a1d17"/><circle cx="50.5" cy="24.5" r="4" fill="#2a1d17"/><circle cx="34" cy="25.5" r="3.3" fill="#2a1d17"/><circle cx="40" cy="26" r="3.4" fill="#2a1d17"/><circle cx="46" cy="25.5" r="3.3" fill="#2a1d17"/><path d="M28 18 q2 -2 4 0 M36 13 q2 -2 4 0 M44 14 q2 -2 4 0 M51 19 q2 -1.6 3.6 .6 M37.6 24 q1.6 -1.6 3.2 0" stroke="#4a3328" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M29.4 32.8 q3.6 -2 7 -.4 M43.6 32.4 q3.4 -1.6 7 .4" stroke="#2a1d17" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M21.5 39 Q22 50 31 53 Q40 56 49 53 Q58 50 58.5 39 Q56 46 50 47.6 Q45 46.5 40 47.8 Q35 46.5 30 47.6 Q24 46 21.5 39 Z" fill="#3a2a22" opacity=".8"/><path d="M35.4 43.4 Q40 41.8 44.6 43.4 Q40 44.6 35.4 43.4 Z" fill="#3a2a22" opacity=".85"/><ellipse cx="27" cy="42.5" rx="3.6" ry="2.2" fill="#f2a0a8" opacity=".35"/><ellipse cx="53" cy="42.5" rx="3.6" ry="2.2" fill="#f2a0a8" opacity=".35"/></g>
+        <g class="char char-comet"><path d="M33 19 L27 6 M29.5 11 L23.5 9.5 M28 8 L30.5 2.5 M47 19 L53 6 M50.5 11 L56.5 9.5 M52 8 L49.5 2.5" stroke="#8a5a2b" stroke-width="2.8" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="35" rx="19" ry="16.5" fill="#9a6a3e" stroke="#5a3a1e" stroke-width="2.4"/><ellipse cx="40" cy="44.5" rx="10" ry="6.6" fill="#f2dcc0"/><ellipse cx="27" cy="42" rx="3.4" ry="2.2" fill="#ffb3c6" opacity=".75"/><ellipse cx="53" cy="42" rx="3.4" ry="2.2" fill="#ffb3c6" opacity=".75"/><circle cx="40" cy="41.6" r="3.4" fill="#e53935" stroke="#9b1b1b" stroke-width=".8"/><circle cx="38.9" cy="40.6" r="1" fill="#fff" opacity=".8"/></g>
         <g id="petFace" class="face"></g>
         <g class="sail-only"><path d="M28 21 Q40 2 52 21 Z" fill="#fffafa" stroke="#c9b7bd" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="18" width="30" height="7" rx="3.5" fill="#fffafa" stroke="#c9b7bd" stroke-width="2"/><path d="M27 21.5 h26" stroke="#2f5fa8" stroke-width="2"/></g>
         <path class="sig sig-kitten sig-head" d="M29 21 Q27 13 31 10 Q31 16 34 19 Z M51 21 Q53 13 49 10 Q49 16 46 19 Z" fill="#e5484d" stroke="#8a1c22" stroke-width="1.2" stroke-linejoin="round"/><g class="sig sig-plush"><path d="M56 62 q7 -9 14 0" stroke="#3a2a22" stroke-width="1.4" fill="none"/><ellipse cx="63" cy="68" rx="7.5" ry="6.5" fill="#f28c28" stroke="#b5571a" stroke-width="1.6"/><path d="M60 66.5 l1.6 -2 l1.6 2 Z M64.4 66.5 l1.6 -2 l1.6 2 Z M60 70 q3 2.4 6 0" fill="#ffd166" stroke="#a04a12" stroke-width=".6"/></g><g class="char char-vamp"><path d="M37.2 45.2 l1 2.6 l1 -2.6 Z M40.8 45.2 l1 2.6 l1 -2.6 Z" fill="#fff" stroke="#9a9aa8" stroke-width=".5" stroke-linejoin="round"/></g><g class="outfit outfit-shades"><rect x="26.5" y="34" width="12" height="7.5" rx="3.2" fill="#1c1a22" stroke="#000" stroke-width="1"/><rect x="41.5" y="34" width="12" height="7.5" rx="3.2" fill="#1c1a22" stroke="#000" stroke-width="1"/><path d="M38.5 36.5 h3 M26.5 36 l-5 -1.5 M53.5 36 l5 -1.5" stroke="#1c1a22" stroke-width="1.6" stroke-linecap="round"/><path d="M28.5 35.6 h3 M43.5 35.6 h3" stroke="#fff" stroke-width="1" opacity=".6"/></g><g class="outfit outfit-beanie"><path d="M21 27 Q21 9 40 9 Q59 9 59 27 Z" fill="#8ecdf0" stroke="#4b8fb8" stroke-width="1.8"/><path d="M29 14 v8 M35 11 v11 M45 11 v11 M51 14 v8" stroke="#6fb8e0" stroke-width="1.2"/><rect x="19.5" y="23" width="41" height="7" rx="3.5" fill="#5fa8d3" stroke="#4b8fb8" stroke-width="1.4"/><circle cx="40" cy="7" r="4.2" fill="#fff" stroke="#c8d8e8" stroke-width="1.2"/></g><g class="outfit outfit-hearts"><path d="M22 27 Q40 9 58 27" stroke="#f06c96" stroke-width="2.4" fill="none"/><path d="M31 19.5 v-3 M49 19.5 v-3" stroke="#f06c96" stroke-width="1.4"/><path d="M31 16 C25 12 28 6.5 31 10 C34 6.5 37 12 31 16 Z" fill="#f06c96" stroke="#b8456b" stroke-width=".8"/><path d="M49 16 C43 12 46 6.5 49 10 C52 6.5 55 12 49 16 Z" fill="#f06c96" stroke="#b8456b" stroke-width=".8"/></g><g class="outfit outfit-witch"><path d="M27 22 Q33 6 46 -6 Q44 6 53 22 Z" fill="#2a1d36" stroke="#120b18" stroke-width="1.8" stroke-linejoin="round"/><rect x="28.5" y="16" width="23.5" height="4" rx="1.2" fill="#8e44ad"/><rect x="37.5" y="15.5" width="5" height="5" rx="1" fill="none" stroke="#f2c14e" stroke-width="1.3"/><ellipse cx="40" cy="22" rx="24" ry="4.6" fill="#2a1d36" stroke="#120b18" stroke-width="1.8"/></g><g class="outfit outfit-horse"><path d="M27 12 L29 -3 L35 9 Z M53 12 L51 -3 L45 9 Z" fill="#8b5a2b" stroke="#4a2e14" stroke-width="1.6" stroke-linejoin="round"/><path d="M29.5 9 l1 -7 l3 6 Z M50.5 9 l-1 -7 l-3 6 Z" fill="#e3a8a0"/><ellipse cx="40" cy="27" rx="17.5" ry="21" fill="#8b5a2b" stroke="#4a2e14" stroke-width="2"/><path d="M34 7 q3 -5 6 0 q3 -6 6 0 q-1 6 -6 9 q-5 -3 -6 -9 Z" fill="#3b2414"/><ellipse cx="40" cy="45" rx="13.5" ry="10" fill="#c9a27a" stroke="#4a2e14" stroke-width="1.8"/><ellipse cx="35.5" cy="46" rx="1.8" ry="2.6" fill="#3b2414"/><ellipse cx="44.5" cy="46" rx="1.8" ry="2.6" fill="#3b2414"/><path d="M34 51.5 q6 2.4 12 0" stroke="#3b2414" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="26" r="3.4" fill="#fff" stroke="#4a2e14" stroke-width="1"/><circle cx="48" cy="26" r="3.4" fill="#fff" stroke="#4a2e14" stroke-width="1"/><circle cx="32.6" cy="26.8" r="1.6" fill="#1a1010"/><circle cx="47.4" cy="26.8" r="1.6" fill="#1a1010"/><path d="M28.6 26 a3.4 3.4 0 0 1 6.8 0 Z M44.6 26 a3.4 3.4 0 0 1 6.8 0 Z" fill="#8b5a2b" stroke="#4a2e14" stroke-width=".8"/></g><g class="outfit outfit-pumpkin"><path d="M38.5 12 q1 -5 4 -6" stroke="#4f7a2b" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="33" rx="23" ry="19.5" fill="#f28c28" stroke="#b5571a" stroke-width="2.2"/><path d="M40 14 v38 M29 16 q-6 17 0 34 M51 16 q6 17 0 34" stroke="#d9741c" stroke-width="1.6" fill="none"/><path d="M28 31 l5 -6 l5 6 Z M42 31 l5 -6 l5 6 Z" fill="#ffd166" stroke="#a04a12" stroke-width=".8"/><path d="M29 40 l3 4 l3 -3 l3 4 l3 -4 l3 3 l3 -4 l3 3 q-11 9 -21 -3 Z" fill="#ffd166" stroke="#a04a12" stroke-width=".8" stroke-linejoin="round"/></g><g class="outfit outfit-mummy"><path d="M19.5 21 Q40 18 60.5 21" stroke="#cfc4a8" stroke-width="5.8" fill="none" stroke-linecap="round"/><path d="M19.5 21 Q40 18 60.5 21" stroke="#f6efdc" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M19.5 26.5 Q40 23.5 60.5 26.5" stroke="#cfc4a8" stroke-width="5.8" fill="none" stroke-linecap="round"/><path d="M19.5 26.5 Q40 23.5 60.5 26.5" stroke="#f6efdc" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M19.5 44.5 Q40 42.5 60.5 44.5" stroke="#cfc4a8" stroke-width="5.8" fill="none" stroke-linecap="round"/><path d="M19.5 44.5 Q40 42.5 60.5 44.5" stroke="#f6efdc" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M19.5 50 Q40 48 60.5 50" stroke="#cfc4a8" stroke-width="5.8" fill="none" stroke-linecap="round"/><path d="M19.5 50 Q40 48 60.5 50" stroke="#f6efdc" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M57 50 q6 2 8 8" stroke="#f6efdc" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><g class="outfit outfit-sheet"><path d="M40 6 Q18 6 17 34 L15 74 Q20 79 24 74 Q29 79 33 74 Q38 79 42 74 Q47 79 51 74 Q56 79 60 74 Q64 79 65 74 L63 34 Q62 6 40 6 Z" fill="#fbfbff" stroke="#c8c8d8" stroke-width="2" stroke-linejoin="round"/><ellipse cx="33" cy="34" rx="3" ry="4.2" fill="#1d1a24"/><ellipse cx="47" cy="34" rx="3" ry="4.2" fill="#1d1a24"/><ellipse cx="40" cy="44" rx="2.2" ry="2.8" fill="#1d1a24"/><ellipse cx="27" cy="41" rx="3.2" ry="2" fill="#ffb3c6" opacity=".6"/><ellipse cx="53" cy="41" rx="3.2" ry="2" fill="#ffb3c6" opacity=".6"/></g>
         <g class="char char-odyssey"><path d="M36 14 Q37 -8 40 -10 Q43 -8 44 14 Z" fill="#c41e3a" stroke="#7a0f20" stroke-width="1.2"/><path d="M19 34 Q19 14 40 14 Q61 14 61 34 L61 46 Q57 48 55 44 L55 33 Q48 29 40 29 Q32 29 25 33 L25 44 Q23 48 19 46 Z" fill="#c88a3a" stroke="#7a4a14" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 22 Q40 15 56 22" stroke="#e8b26a" stroke-width="1.2" fill="none"/><path d="M38.5 14 v-3 h3 v3" fill="#c88a3a" stroke="#7a4a14" stroke-width=".8"/><circle cx="17" cy="62" r="12" fill="#c88a3a" stroke="#7a4a14" stroke-width="2"/><circle cx="17" cy="62" r="8.5" fill="none" stroke="#9a6224" stroke-width="1.4"/><circle cx="17" cy="62" r="4.5" fill="#a3162a" stroke="#5a0a16" stroke-width="1"/><path d="M9 56 q3 -4 8 -4" stroke="#e8b26a" stroke-width="1.2" fill="none"/></g><g class="suit suit-writer"><circle cx="33" cy="38" r="4.6" fill="rgba(255,255,255,.18)" stroke="#b88a1c" stroke-width="1.2"/><circle cx="47" cy="38" r="4.6" fill="rgba(255,255,255,.18)" stroke="#b88a1c" stroke-width="1.2"/><path d="M37.6 37.4 q2.4 -1.6 4.8 0 M28.4 37 L22 35.5 M51.6 37 L58 35.5" stroke="#b88a1c" stroke-width="1.1" fill="none"/></g><g class="suit suit-greek"><ellipse cx="20.3" cy="25.6" rx="3.4" ry="1.7" transform="rotate(255 20.3 25.6)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="22.1" cy="23.2" rx="3.4" ry="1.7" transform="rotate(267 22.1 23.2)" fill="#9bbf4e" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="24.7" cy="21.1" rx="3.4" ry="1.7" transform="rotate(278 24.7 21.1)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="28.0" cy="19.4" rx="3.4" ry="1.7" transform="rotate(290 28.0 19.4)" fill="#9bbf4e" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="31.7" cy="18.1" rx="3.4" ry="1.7" transform="rotate(302 31.7 18.1)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="35.8" cy="17.3" rx="3.4" ry="1.7" transform="rotate(313 35.8 17.3)" fill="#9bbf4e" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="40.0" cy="17.0" rx="3.4" ry="1.7" transform="rotate(325 40.0 17.0)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="59.7" cy="25.6" rx="3.4" ry="1.7" transform="rotate(-75 59.7 25.6)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="57.9" cy="23.2" rx="3.4" ry="1.7" transform="rotate(-87 57.9 23.2)" fill="#9bbf4e" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="55.3" cy="21.1" rx="3.4" ry="1.7" transform="rotate(-98 55.3 21.1)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="52.0" cy="19.4" rx="3.4" ry="1.7" transform="rotate(-110 52.0 19.4)" fill="#9bbf4e" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="48.3" cy="18.1" rx="3.4" ry="1.7" transform="rotate(-122 48.3 18.1)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="44.2" cy="17.3" rx="3.4" ry="1.7" transform="rotate(-133 44.2 17.3)" fill="#9bbf4e" stroke="#5d7a26" stroke-width=".6"/><ellipse cx="40.0" cy="17.0" rx="3.4" ry="1.7" transform="rotate(-145 40.0 17.0)" fill="#c9b037" stroke="#5d7a26" stroke-width=".6"/><circle cx="40" cy="17.5" r="1.6" fill="#c9b037"/></g><g class="suit suit-captain"><path d="M23 21 Q24 10 40 10 Q56 10 57 21 Z" fill="#fafafa" stroke="#c8c8d0" stroke-width="1.6"/><rect x="22.5" y="18.5" width="35" height="5" rx="1.5" fill="#1f2f5a"/><path d="M24 23.5 Q40 30 56 23.5 Q40 27 24 23.5 Z" fill="#111" stroke="#000" stroke-width=".8"/><circle cx="40" cy="15" r="3.2" fill="#f2c14e" stroke="#b88a1c" stroke-width=".8"/><path d="M40 13 v4.4 M38.4 16.4 q1.6 1.6 3.2 0 M38.6 14 h2.8" stroke="#1f2f5a" stroke-width=".8" fill="none"/></g><g class="prop prop-sword"><path d="M57 63 L67 33" stroke="#d9dde3" stroke-width="2.6" stroke-linecap="round"/><path d="M57 63 L67 33" stroke="#9aa3ad" stroke-width=".7"/><path d="M53.5 60 L61.5 63.5" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M57 63 L55.6 67.4" stroke="#5a3a1a" stroke-width="2.4" stroke-linecap="round"/></g><g class="prop prop-shield"><circle cx="18" cy="61" r="11" fill="#c88a3a" stroke="#7a4a14" stroke-width="2"/><circle cx="18" cy="61" r="7.5" fill="none" stroke="#9a6224" stroke-width="1.3"/><path d="M14 66 L18 55 L22 66" stroke="#a3162a" stroke-width="2" fill="none" stroke-linejoin="round"/></g><g class="prop prop-paper"><path d="M25 57 L53 55 L54 72 L26 74 Z" fill="#fbf3dc" stroke="#cdbf98" stroke-width="1"/><path d="M29 61 h19 M29 64.5 h21 M29 68 h14" stroke="#b8a77a" stroke-width=".8"/></g><g class="prop prop-quill"><path d="M54 66 Q57 52 64 42 Q63 54 55 66 Z" fill="#fffdf6" stroke="#b9b2a2" stroke-width=".8"/><path d="M54.4 66 L63.4 43" stroke="#8a8274" stroke-width=".5"/><path d="M54 66 l-1 3" stroke="#222" stroke-width="1.2" stroke-linecap="round"/></g><g class="prop prop-pad"><rect x="27" y="58" width="26" height="11" rx="5.5" fill="#5b3f8a" stroke="#2e1f4a" stroke-width="1.4"/><path d="M32 61.5 v4 M30 63.5 h4" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><circle cx="46" cy="62" r="1.3" fill="#f06c96"/><circle cx="49" cy="64.5" r="1.3" fill="#8ecdf0"/><circle cx="43.5" cy="65" r="1.1" fill="#f2c14e"/></g>
+        <g class="outfit outfit-santa"><path d="M23 21 Q26 6 41 5 Q56 4 63 16 L66 23 Q61 19 57 17 Q56 21 57 22 Z" fill="#d62828" stroke="#8b1414" stroke-width="1.6" stroke-linejoin="round"/><rect x="20" y="19" width="40" height="7.5" rx="3.75" fill="#fff" stroke="#d9d9e0" stroke-width="1.2"/><circle cx="66" cy="24" r="4.2" fill="#fff" stroke="#d9d9e0" stroke-width="1.2"/></g><g class="outfit outfit-antlers"><path d="M33 19 L27 6 M29.5 11 L23.5 9.5 M28 8 L30.5 2.5 M47 19 L53 6 M50.5 11 L56.5 9.5 M52 8 L49.5 2.5" stroke="#8a5a2b" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="40" cy="41.6" r="3.2" fill="#e53935" stroke="#9b1b1b" stroke-width=".8"/><circle cx="38.9" cy="40.6" r=".9" fill="#fff" opacity=".8"/></g><g class="outfit outfit-elf"><path d="M22 23 Q34 19 58 23 Q52 11 38 3 Q43 12 22 23 Z" fill="#2e9e4f" stroke="#17602f" stroke-width="1.6" stroke-linejoin="round"/><rect x="21" y="20" width="38" height="5.5" rx="2.4" fill="#d62828" stroke="#8b1414" stroke-width="1"/><circle cx="38" cy="3.4" r="2.8" fill="#f2c14e" stroke="#b88a1c" stroke-width=".8"/></g><g class="outfit outfit-earmuffs"><path d="M20.5 31 Q40 4 59.5 31" stroke="#e8e8f0" stroke-width="3.2" fill="none"/><circle cx="20" cy="33" r="6.4" fill="#fff" stroke="#d6d6e0" stroke-width="1.2"/><circle cx="60" cy="33" r="6.4" fill="#fff" stroke="#d6d6e0" stroke-width="1.2"/><circle cx="20" cy="33" r="3" fill="#f7a8c0"/><circle cx="60" cy="33" r="3" fill="#f7a8c0"/></g><g class="suit suit-santa char char-santa_zozo"><path d="M23 21 Q26 6 41 5 Q56 4 63 16 L66 23 Q61 19 57 17 Q56 21 57 22 Z" fill="#d62828" stroke="#8b1414" stroke-width="1.6" stroke-linejoin="round"/><rect x="20" y="19" width="40" height="7.5" rx="3.75" fill="#fff" stroke="#d9d9e0" stroke-width="1.2"/><circle cx="66" cy="24" r="4.2" fill="#fff" stroke="#d9d9e0" stroke-width="1.2"/></g><g class="char char-santa_zozo"><path d="M22 40 Q22 56 40 58 Q58 56 58 40 Q55 49 48 48 Q44 51 40 50 Q36 51 32 48 Q25 49 22 40 Z" fill="#fff" stroke="#d9d9e0" stroke-width="1.2"/><path d="M33.5 44.4 Q40 41 46.5 44.4 Q40 46.2 33.5 44.4 Z" fill="#fff" stroke="#d9d9e0" stroke-width=".8"/></g><g class="prop prop-present"><rect x="27" y="57" width="26" height="15" rx="2" fill="#e53935" stroke="#9b1b1b" stroke-width="1.2"/><rect x="38" y="57" width="4" height="15" fill="#f2c14e"/><rect x="25.5" y="54" width="29" height="5" rx="1.5" fill="#d62828" stroke="#9b1b1b" stroke-width="1"/><path d="M40 54 q-6 -6 -8 -1 q2 3 8 1 q6 -6 8 -1 q-2 3 -8 1" fill="#f2c14e" stroke="#b88a1c" stroke-width=".8"/></g>
         <g class="outfit outfit-crown">
           <path d="M22 26 Q40 12 58 26" stroke="#7fbf7f" stroke-width="2" fill="none"/>
           <circle cx="23" cy="25" r="3.3" fill="#f7a8c0" stroke="#c9718e" stroke-width="1"/><circle cx="29" cy="20.5" r="3.3" fill="#fff4f7" stroke="#c9718e" stroke-width="1"/><circle cx="35" cy="18" r="3.3" fill="#f2c14e" stroke="#b88a1c" stroke-width="1"/><circle cx="41" cy="17.3" r="3.3" fill="#f7a8c0" stroke="#c9718e" stroke-width="1"/><circle cx="47" cy="18.4" r="3.3" fill="#fff4f7" stroke="#c9718e" stroke-width="1"/><circle cx="52.5" cy="21" r="3.3" fill="#f2c14e" stroke="#b88a1c" stroke-width="1"/><circle cx="57" cy="25" r="3.3" fill="#f7a8c0" stroke="#c9718e" stroke-width="1"/>
@@ -685,6 +727,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     d.toHim = { notes: [], last: iso(yest), run: 9 };
     for (var n = 0; n < 30; n++) d.toHim.notes.push({ id: "dn" + n, text: "Demo note " + (n + 1) + " ♡", at: Date.now() - n * 86400000 });
     d.hearts = 1000;
+    d.xev = { start: days[29], done: 0, momN: 0, songN: 0 }; d.game2 = { played: 3, best: 12, total: 30, days: days.slice(0, 2) }; d.momN = 2; d.songN = 3;
     d.game = { played: 4, best: 64, total: 230, days: days.slice(0, 3), hd: "", hn: 0 };
     d.days = [{ d: days[1], text: "Long day at uni but the coffee was good ☕", mood: "😊", at: Date.now() - 864e5 }]; d.dayS = { last: days[1], run: 6, best: 6 };
     d.hev = { start: days[29], done: 0, notes: 0, angels: 0, answers: 0, focus: 0 };
@@ -806,7 +849,13 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       var old = S.ctrl || {}, oa = old.approved || {}, na = c.approved || {};
       var newly = Object.keys(na).filter(function (k) { return !oa[k]; });
       var gifts = (c.surprises || []).filter(function (g) { return !(old.surprises || []).some(function (o) { return o.id === g.id; }); }).length;
-      S.ctrl = c; commit();
+      var ng = (c.gifts || []).filter(function (r) { return (old.gifts || []).indexOf(r) < 0; });
+      if (!S.hgGot) S.hgGot = [];
+      var hg = (c.hg || []).filter(function (x) { return S.hgGot.indexOf(x.id) < 0; }), hsum = 0;
+      hg.forEach(function (x) { S.hgGot.push(x.id); addHearts(+x.n || 0); hsum += +x.n || 0; });
+      S.ctrl = c;
+      if (ng.length || hsum) { modal = { t: "gifted", rs: ng, hearts: hsum }; celebrate(); }
+      commit();
       newly.forEach(function (k) { var cp = (S.coupons || []).filter(function (x) { return x.id === k; })[0]; if (cp) toast(SHARE_WITH + " accepted your " + couponInfo(cp.k)[2] + " coupon 😘"); });
       if (gifts) toast(gifts === 1 ? "A new surprise from " + SHARE_WITH + " 🎁" : gifts + " new surprises from " + SHARE_WITH + " 🎁");
     }).catch(function () {});
@@ -837,6 +886,14 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       }).join("") + "</div>" : "") + "</section>";
     var wait = (S.coupons || []).filter(function (x) { return x.used && !(c.approved || {})[x.id]; });
     h += '<section class="card vtool"><h2>🎟️ Coupons to accept</h2>' + (wait.length ? '<div class="tickets">' + wait.map(function (x) { var ci = couponInfo(x.k); return '<div class="ticket"><div class="em">' + ci[1] + "</div><b>" + esc(ci[2]) + '</b><div class="stat">used ' + esc(fmtStamp(x.used)) + '</div><button class="btn sm" type="button" data-act="approve" data-id="' + x.id + '">Accept 😘</button></div>'; }).join("") + "</div>" : '<div class="empty">nothing waiting ♡</div>') + "</section>";
+    var gl = [];
+    QUESTS.forEach(function (q) { [q.r, q.r2, q.r3].forEach(function (r) { if (r && gl.indexOf(r) < 0 && !has(r)) gl.push(r); }); });
+    Object.keys(SHOPOUT).forEach(function (r) { if (!has(r) && gl.indexOf(r) < 0) gl.push(r); });
+    h += '<section class="card vtool" id="tGive"><h2>🎁 Give her a reward</h2><div class="note" style="margin:-6px 0 10px">Anything she hasn\'t won yet. She gets it with a little celebration the next time she opens the planner.</div>' +
+      (gl.length ? gl.map(function (r) { return '<div class="song"><div class="sg-ic">' + (REWARD_ICON[r] || "🎁") + '</div><div><b>' + esc(rewardName(r)) + '</b></div><button class="btn sm" type="button" data-act="giveR" data-id="' + r + '">Gift 🎁</button></div>'; }).join("") : '<div class="empty">she has everything ♡</div>') +
+      '<h3 style="margin-top:14px">Send hearts</h3><div class="btns"><input id="hgN" type="number" min="1" max="1000" placeholder="e.g. 50" style="max-width:120px"><button class="btn sm" type="button" data-act="giveH">Send 💗</button></div></section>';
+    h += '<section class="card vtool"><h2>🎄 Christmas mode</h2><div class="stat">Now ' + (xmas() ? "on" : "off") + " · " + (CTRL.xmas === true ? "always on" : CTRL.xmas === false ? "turned off" : "automatic, " + esc(fmtDate(XM_START)) + " to " + esc(fmtDate(XM_END))) + '</div><div class="btns" style="margin-top:8px">' +
+      [["on", "On"], ["off", "Off"], ["auto", "Automatic"]].map(function (o) { return '<button class="btn sm ghost" type="button" data-act="xmSet" data-id="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div></section>";
     h += '<section class="card vtool"><h2>🎃 Halloween mode</h2><div class="stat">Now ' + (hallo() ? "on" : "off") + " · " + (CTRL.halloween === true ? "always on" : CTRL.halloween === false ? "turned off" : "automatic, until " + esc(fmtDate(HW_END))) + '</div><div class="btns" style="margin-top:8px">' +
       [["on", "On"], ["off", "Off"], ["auto", "Automatic"]].map(function (o) { return '<button class="btn sm ghost" type="button" data-act="hwSet" data-id="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div></section>";
     h += '<section class="card vtool"><h2>🔔 Notifications</h2><div class="stat">To get a notification when she uses a coupon, sends you a note or answers a question, tap the 🔔 button at the top of Petal View on this phone.</div></section>';
@@ -1141,10 +1198,13 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     return { idx: t, offset: 0 };
   }
   /* ---------- what's new & guided tours ---------- */
-  var WN = 5, APP_VER = 5;
+  var WN = 6, APP_VER = 6;
   function news(all) {
     var seen = all ? 0 : S.wn || 0;
-    return [["arcade", "🎮 Odyssey Voyage", "A new mini game! Sail, catch coins and dodge Zeus's lightning to win outfits, emotes and… Odyssey Bunny 🛡️", 5],
+    return [["xmas", "🎄 Christmas is here!", "Snow, lights and cozy quests! Win Santa hats, an ugly sweater, Comet the reindeer and… Santa ZoZo 🎅 Tap the tree.", 6],
+      ["tower", "🎁 Present Tower", "A new Christmas game in the Arcade: drop the presents and stack them as high as you can!", 6],
+      ["xpol", "📸 Christmas Polaroids", "Your moments get a Christmas frame with candy canes and holly 🎄", 6],
+      ["arcade", "🎮 Odyssey Voyage", "A new mini game! Sail, catch coins and dodge Zeus's lightning to win outfits, emotes and… Odyssey Bunny 🛡️", 5],
       ["outfits", "👗 Outfits", "Whole outfits for your friends: the Old writer, a Greek hero and a Sea captain for Tofe.", 5],
       ["moments", "📸 Moments", "Snap a square photo of right now and send it to " + SHARE_WITH + ". As many as you want ♡", 5],
       ["day", "📝 Tell me about your day", "Tell " + SHARE_WITH + " about your day, every day, for a day streak with its own rewards ✍️", 5],
@@ -1166,6 +1226,9 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       .filter(function (w) { return w[3] > seen && (SB_URL || (w[0] !== "share" && w[0] !== "push")); });
   }
   var TOURS = {
+    xmas: [["xmas", "#tXmas", "Your Christmas quests 🎄 Each one unlocks a hat, clothes, an emote or a new friend. The tree button brings you back here."]],
+    tower: [["arcade", "#tTower", "Tap to drop each present. Only the part that lands on the stack stays, so time it well! Stack 10 and 25 for Christmas rewards 🎁"]],
+    xpol: [["moments", "#tMoments", "Take a moment and pick the Christmas frame. " + SHARE_WITH + " gets it framed, right away 📸"]],
     arcade: [["arcade", "#tArcade", "Tap Start and drag left and right. Score 30, 60 and 100 to unlock new things. Play every day for the Sea captain outfit ⚓"]],
     outfits: [["outfits", "#tSuits", "Your outfit wardrobe 👗 Unlocked outfits can be worn here. Some are only for certain friends."]],
     moments: [["moments", "#tMoments", "Tap Take a moment, snap a photo and add a caption. " + SHARE_WITH + " gets it right away 📸"]],
@@ -1204,8 +1267,8 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
   }
 
   /* ---------- friends & quests ---------- */
-  var FRIENDS = [["bunny", "Bunny", "Your first little friend ♡"], ["plush", "Kuromi", "Handmade with love"], ["kitten", "Tofe", "Tiny, fluffy and curious"], ["cat", "Big Ass Tofe", "All grown up"], ["boo", "Boo", "A tiny friendly ghost 👻"], ["vamp", "Vampire ZoZo", "Spooky, but only for you 🧛"], ["odyssey", "Odyssey Bunny", "A hero in bronze armor 🛡️"]];
-  var OUTFITS = [["none", "No hat"], ["cap", "Graduation cap"], ["crown", "Flower crown"], ["bow", "Pink bow"], ["party", "Party hat"], ["halo", "Angel halo"], ["star", "Star clip"], ["shades", "Sunglasses"], ["beanie", "Cozy beanie"], ["hearts", "Heart headband"], ["witch", "Witch hat 🎃"], ["horse", "Horse mask 🎃"], ["pumpkin", "Pumpkin head 🎃"], ["mummy", "Mummy wraps 🎃"], ["sheet", "Ghost sheet 🎃"]];
+  var FRIENDS = [["bunny", "Bunny", "Your first little friend ♡"], ["plush", "Kuromi", "Handmade with love"], ["kitten", "Tofe", "Tiny, fluffy and curious"], ["cat", "Big Ass Tofe", "All grown up"], ["boo", "Boo", "A tiny friendly ghost 👻"], ["vamp", "Vampire ZoZo", "Spooky, but only for you 🧛"], ["odyssey", "Odyssey Bunny", "A hero in bronze armor 🛡️"], ["comet", "Comet", "A little reindeer with a shiny red nose 🦌"], ["santa_zozo", "Santa ZoZo", "Ho ho ho, only for you 🎅"]];
+  var OUTFITS = [["none", "No hat"], ["cap", "Graduation cap"], ["crown", "Flower crown"], ["bow", "Pink bow"], ["party", "Party hat"], ["halo", "Angel halo"], ["star", "Star clip"], ["shades", "Sunglasses"], ["beanie", "Cozy beanie"], ["hearts", "Heart headband"], ["witch", "Witch hat 🎃"], ["horse", "Horse mask 🎃"], ["pumpkin", "Pumpkin head 🎃"], ["mummy", "Mummy wraps 🎃"], ["sheet", "Ghost sheet 🎃"], ["santa", "Santa hat 🎄"], ["antlers", "Reindeer antlers 🎄"], ["elf", "Elf hat 🎄"], ["earmuffs", "Snowy earmuffs 🎄"]];
   var QUESTS = [
     { id: "q1", t: "Finish 3 assignments before their deadline", k: "onTime", n: 3, r: "plush", rt: "Kuromi", h: 15 },
     { id: "q2", t: "Finish 5 assignments before their deadline", k: "onTime", n: 5, r: "kitten", rt: "Tofe", h: 20 },
@@ -1225,6 +1288,15 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     { id: "q16", t: "Add 10 grades", k: "grades", n: 10, r: "e_twirl", rt: "Twirl emote 💫", h: 20 },
     { id: "q17", t: "Open your planner on 30 different days", k: "days", n: 30, r: "e_letter", rt: "Love letter emote 💌", h: 70 },
     { id: "q18", t: "Send ZoZo 30 notes", k: "toHimTotal", n: 30, r: "e_shy", rt: "Shy emote 😊", h: 40 },
+    { id: "x1", xm: true, t: "🎄 Light your streak on 3 days this Christmas", k: "x_streak", n: 3, r: "santa", rt: "Santa hat 🎅", h: 25 },
+    { id: "x2", xm: true, t: "🎄 Finish 5 assignments this Christmas", k: "x_done", n: 5, r: "antlers", rt: "Reindeer antlers 🦌", h: 25 },
+    { id: "x3", xm: true, t: "🎄 Send ZoZo a Christmas moment", k: "x_mom", n: 1, r: "e_snow", rt: "Snowball emote ❄️", h: 20 },
+    { id: "x4", xm: true, t: "🎄 Stack 10 presents in Present Tower", k: "x_tower", n: 10, r: "elf", rt: "Elf hat 🧝", h: 20 },
+    { id: "x5", xm: true, t: "🎄 Stack 25 presents in Present Tower", k: "x_tower", n: 25, r: "e_jingle", rt: "Jingle dance emote 🔔", h: 35 },
+    { id: "x6", xm: true, t: "🎄 Tell ZoZo about your day on 5 days this Christmas", k: "x_day", n: 5, r: "suit_sweater", rt: "Ugly Christmas sweater 🧶", h: 30 },
+    { id: "x7", xm: true, t: "🎄 Send ZoZo 2 songs", k: "x_songs", n: 2, r: "earmuffs", rt: "Snowy earmuffs ❄️", h: 20 },
+    { id: "x8", xm: true, t: "🎄 Open your planner on 7 days this Christmas", k: "x_days", n: 7, r: "comet", rt: "Comet the reindeer 🦌 (new friend)", h: 40 },
+    { id: "x9", xm: true, t: "🎅 Finish every other Christmas quest", k: "x_all", n: 8, r: "santa_zozo", r2: "suit_santa", r3: "e_gift", rt: "Santa ZoZo 🎅 + Santa suit + Present emote 🎁", h: 120 },
     { id: "g1", t: "Play Odyssey Voyage 3 times", k: "gPlayed", n: 3, r: "e_game", rt: "Gaming emote 🎮", h: 15 },
     { id: "g2", t: "Score 30 in one Odyssey Voyage", k: "gBest", n: 30, r: "suit_greek", rt: "Greek hero outfit 🏛️", h: 20 },
     { id: "g3", t: "Play Odyssey Voyage on 5 different days", k: "gDays", n: 5, r: "suit_captain", rt: "Sea captain outfit ⚓ (for Tofe & Big Ass Tofe)", h: 25 },
@@ -1250,12 +1322,18 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     { id: "h9", ev: true, t: "🦇 Finish every other Spooky Season quest", k: "h_all", n: 8, r: "vamp", r2: "e_spooky", rt: "Vampire ZoZo (new friend) 🧛 + Spooky dance emote 💀", h: 100 },
     { id: "q19", t: "💀 The hardest quest: keep a 60-day streak AND finish 40 assignments before their deadline", k: "hard", n: 100, r: "e_makeout", rt: "Making out with ZoZo emote 💋", h: 300 }
   ];
-  var EMOTES = [["e_wave", "👋", "Wave"], ["e_blowkiss", "😘", "Blow a kiss"], ["e_hearthands", "🫶", "Heart hands"], ["e_cheer", "🎉", "Cheer"], ["e_twirl", "💫", "Twirl"], ["e_letter", "💌", "Love letter"], ["e_shy", "😊", "Shy"], ["e_hug", "🤗", "Hug ZoZo"], ["e_makeout", "💋", "Make out with ZoZo"], ["e_boo", "👻", "Boo!"], ["e_trick", "🍬", "Trick or treat"], ["e_spooky", "💀", "Spooky dance"], ["e_fight", "⚔️", "Sword & shield"], ["e_quill", "✒️", "Writing a letter"], ["e_game", "🎮", "Gaming"]];
-  var REWARD_ICON = { plush: "🧸", kitten: "🐱", cat: "🐈", crown: "🌸", bow: "🎀", party: "🥳", halo: "😇", star: "⭐", naps: "😴", bracelet: "🤍", horse: "🐴", witch: "🧙", pumpkin: "🎃", mummy: "🧟", sheet: "👻", boo: "👻", vamp: "🧛", odyssey: "🛡️", suit_writer: "🖋️", suit_greek: "🏛️", suit_captain: "⚓" };
+  var EMOTES = [["e_wave", "👋", "Wave"], ["e_blowkiss", "😘", "Blow a kiss"], ["e_hearthands", "🫶", "Heart hands"], ["e_cheer", "🎉", "Cheer"], ["e_twirl", "💫", "Twirl"], ["e_letter", "💌", "Love letter"], ["e_shy", "😊", "Shy"], ["e_hug", "🤗", "Hug ZoZo"], ["e_makeout", "💋", "Make out with ZoZo"], ["e_boo", "👻", "Boo!"], ["e_trick", "🍬", "Trick or treat"], ["e_spooky", "💀", "Spooky dance"], ["e_fight", "⚔️", "Sword & shield"], ["e_quill", "✒️", "Writing a letter"], ["e_game", "🎮", "Gaming"], ["e_snow", "❄️", "Snowball"], ["e_gift", "🎁", "Open a present"], ["e_jingle", "🔔", "Jingle dance"]];
+  var REWARD_ICON = { plush: "🧸", kitten: "🐱", cat: "🐈", crown: "🌸", bow: "🎀", party: "🥳", halo: "😇", star: "⭐", naps: "😴", bracelet: "🤍", horse: "🐴", witch: "🧙", pumpkin: "🎃", mummy: "🧟", sheet: "👻", boo: "👻", vamp: "🧛", odyssey: "🛡️", suit_writer: "🖋️", suit_greek: "🏛️", suit_captain: "⚓", santa: "🎅", antlers: "🦌", elf: "🧝", earmuffs: "❄️", suit_sweater: "🧶", suit_santa: "🎅", comet: "🦌", santa_zozo: "🎅" };
   EMOTES.forEach(function (e) { REWARD_ICON[e[0]] = e[1]; });
   function stats() { if (!S.stats) S.stats = seed().stats; return S.stats; }
   var HW_END = "2026-11-30";
-  function hallo() { var c = ctrl(); return c.halloween === true || (c.halloween !== false && iso(new Date()) <= HW_END); }
+  var XM_START = "2026-11-28", XM_END = "2027-01-06";
+  function xmas() { var c = ctrl(), t = iso(new Date()); return c.xmas === true || (c.xmas !== false && t >= XM_START && t <= XM_END); }
+  function hallo() { var c = ctrl(); return c.halloween === true || (c.halloween !== false && iso(new Date()) <= HW_END && !xmas()); }
+  function xev() {
+    if (!S.xev) S.xev = { start: iso(new Date()), done: stats().done || 0, momN: S.momN || 0, songN: S.songN || 0 };
+    return S.xev;
+  }
   function hev() {
     if (!S.hev) { var st = stats(); S.hev = { start: iso(new Date()), done: st.done || 0, notes: toHim().notes.length, angels: (S.angels || []).length, answers: (S.answers || []).length, focus: S.focusDone || 0 }; }
     return S.hev;
@@ -1269,6 +1347,28 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     if (on && !b) { b = document.createElement("button"); b.id = "evBtn"; b.type = "button"; b.setAttribute("data-act", "tab"); b.setAttribute("data-tab", "event"); b.setAttribute("aria-label", "Spooky Season event"); document.body.appendChild(b); }
     if (!on && b) { b.parentNode.removeChild(b); b = null; }
     if (b) { var left = QUESTS.filter(function (q) { return q.ev && !qDone(q); }).length; b.innerHTML = "🎃" + (left ? '<span class="evn">' + left + "</span>" : ""); }
+    var xon = xmas(), sn = $("snow"), xb = $("xmBtn");
+    document.documentElement.setAttribute("data-xmas", xon ? "1" : "0");
+    if (xon && !sn) {
+      sn = document.createElement("div"); sn.id = "snow";
+      var fl = "", bulbs = "", cols = ["#e53935", "#fbc02d", "#43a047", "#1e88e5", "#f06292"];
+      for (var i = 0; i < 28; i++) fl += '<span style="left:' + (i * 37 % 100) + "%;animation-duration:" + (7 + (i % 6)) + "s;animation-delay:-" + (i * 1.3 % 9).toFixed(1) + "s;font-size:" + (10 + (i % 4) * 4) + 'px">❄</span>';
+      for (var j = 0; j < 22; j++) bulbs += '<i style="left:' + (j * 4.6 + 1) + "%;background:" + cols[j % 5] + ";animation-delay:" + (j % 4) * 0.4 + 's"></i>';
+      sn.innerHTML = '<div class="lights">' + bulbs + "</div>" + fl; document.body.appendChild(sn);
+    }
+    if (!xon && sn) sn.parentNode.removeChild(sn);
+    if (xon && !xb) { xb = document.createElement("button"); xb.id = "xmBtn"; xb.type = "button"; xb.setAttribute("data-act", "tab"); xb.setAttribute("data-tab", "xmas"); xb.setAttribute("aria-label", "Christmas event"); document.body.appendChild(xb); }
+    if (!xon && xb) { xb.parentNode.removeChild(xb); xb = null; }
+    if (xb) { var xl = QUESTS.filter(function (q) { return q.xm && !qDone(q); }).length; xb.innerHTML = "🎄" + (xl ? '<span class="evn">' + xl + "</span>" : ""); }
+  }
+  function vXmas() {
+    var xq = QUESTS.filter(function (q) { return q.xm; }), dn = xq.filter(qDone).length;
+    var mini = function (ch, name) { return '<div class="fcard' + (has(ch) ? "" : " locked") + '">' + look(ch) + "<b>" + name + "</b></div>"; };
+    return '<section class="card xm-hero"><span class="spark" style="top:12px;right:20px">❄️</span><span class="spark" style="top:50px;right:80px;animation-delay:1s">⭐</span><span class="spark" style="bottom:14px;right:30px;animation-delay:1.8s">🎁</span>' +
+      '<h2>🎄 A Very Petal Christmas</h2><div>' + (xmas() ? "Cozy quests and festive rewards, until " + esc(fmtDate(XM_END)) + "!" : "Christmas is over. Your rewards stay yours ♡") + " · " + dn + " / " + xq.length + " done</div>" +
+      '<div class="ev-rewards">' + mini("comet", "Comet") + mini("santa_zozo", "Santa ZoZo") + '<div>🎅 🦌 🧝 ❄️ hats · 🧶 🎅 clothes<br>❄️ 🎁 🔔 emotes</div></div>' +
+      '<div class="btns" style="margin-top:12px"><button class="btn sm" type="button" data-act="tab" data-tab="arcade">Play Present Tower 🎁</button></div></section>' +
+      '<section class="card" id="tXmas"><h2>Christmas quests</h2>' + xq.map(questRow).join("") + "</section>";
   }
   function questRow(q) {
     var p = Math.max(0, Math.min(qProg(q), q.n)), done = p >= q.n;
@@ -1282,10 +1382,10 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       '<div class="ev-rewards">' + mini("boo", "Boo") + mini("vamp", "Vampire ZoZo") + '<div>🐴 🧙 🎃 🧟 👻 costumes<br>👻 🍬 💀 emotes</div></div></section>' +
       '<section class="card" id="tEvent"><h2>Event quests</h2>' + evq.map(questRow).join("") + "</section>";
   }
-  var SUITS = [["writer", "Old writer", "Frock coat, waistcoat, cravat, round spectacles and a quill", null], ["greek", "Greek hero", "A white chiton with a gold border and a laurel wreath", null], ["captain", "Sea captain", "Navy coat with gold buttons, epaulettes and a captain's hat", ["kitten", "cat"]]];
+  var SUITS = [["writer", "Old writer", "Frock coat, waistcoat, cravat, round spectacles and a quill", null], ["greek", "Greek hero", "A white chiton with a gold border and a laurel wreath", null], ["captain", "Sea captain", "Navy coat with gold buttons, epaulettes and a captain's hat", ["kitten", "cat"]], ["sweater", "Ugly Christmas sweater", "A red knit sweater with a tree, snowflakes and a zigzag band", null], ["santa", "Santa suit", "Red coat with white fur trim, a black belt and Santa's hat", null]];
   function suitFits(sid, ch) { var su = SUITS.filter(function (x) { return x[0] === sid; })[0]; return !!su && (!su[3] || su[3].indexOf(ch) >= 0); }
   function liveSuit(ch) { return S.suit && has("suit_" + S.suit) && suitFits(S.suit, ch) ? S.suit : ""; }
-  var FOOD = { odyssey: "🍇", bunny: "🥕", kitten: "🥛", cat: "🐟", plush: "🍬", vamp: "🍅", boo: "🍭" };
+  var FOOD = { comet: "🥕", santa_zozo: "🍪", odyssey: "🍇", bunny: "🥕", kitten: "🥛", cat: "🐟", plush: "🍬", vamp: "🍅", boo: "🍭" };
   var SHOPOUT = { shades: 60, beanie: 80, hearts: 100 };
   function friendName(ch) { for (var i = 0; i < FRIENDS.length; i++) if (FRIENDS[i][0] === ch) return FRIENDS[i][1]; return ch === "him" ? SHARE_WITH : "your friend"; }
   function care() { if (!S.care) S.care = { fed: 0, pet: 0, days: [], hd: "", hn: 0 }; return S.care; }
@@ -1322,6 +1422,18 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       if (q.k === "h_days") return since(st.days);
       if (q.k === "h_all") return QUESTS.filter(function (x) { return x.ev && x.k !== "h_all" && qDone(x); }).length;
     }
+    if (q.k.indexOf("x_") === 0) {
+      if (!S.xev && !xmas()) return 0;
+      var x = xev(), sx = function (arr) { return (arr || []).filter(function (d) { return d >= x.start; }).length; };
+      if (q.k === "x_streak") return sx(streak().hist);
+      if (q.k === "x_done") return (st.done || 0) - x.done;
+      if (q.k === "x_mom") return (S.momN || 0) - x.momN;
+      if (q.k === "x_tower") return (S.game2 || {}).best || 0;
+      if (q.k === "x_day") return sx((S.days || []).map(function (d) { return d.d; }));
+      if (q.k === "x_songs") return (S.songN || 0) - x.songN;
+      if (q.k === "x_days") return sx(st.days);
+      if (q.k === "x_all") return QUESTS.filter(function (y) { return y.xm && y.k !== "x_all" && qDone(y); }).length;
+    }
     if (q.k === "dayRun") return dayRun();
     if (q.k.charAt(0) === "g" && q.k.length > 1 && q.k.charAt(1) === q.k.charAt(1).toUpperCase()) { var gm = S.game || {}; return q.k === "gDays" ? (gm.days || []).length : gm[q.k.slice(1).toLowerCase()] || 0; }
     if (q.k === "momN" || q.k === "songN" || q.k === "movN" || q.k === "movSeenN") return S[q.k] || 0;
@@ -1333,7 +1445,14 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     return st[q.k] || 0;
   }
   function qDone(q) { return qProg(q) >= q.n; }
-  function has(r) { if (r === "bunny" || r === "cap" || r === "none" || r === "") return true; if (SHOPOUT[r]) return (S.ownedOut || []).indexOf(r) >= 0; for (var i = 0; i < QUESTS.length; i++) if (QUESTS[i].r === r || QUESTS[i].r2 === r) return qDone(QUESTS[i]); return false; }
+  function has(r) { if (r === "bunny" || r === "cap" || r === "none" || r === "") return true; if ((ctrl().gifts || []).indexOf(r) >= 0) return true; if (SHOPOUT[r]) return (S.ownedOut || []).indexOf(r) >= 0; for (var i = 0; i < QUESTS.length; i++) if (QUESTS[i].r === r || QUESTS[i].r2 === r || QUESTS[i].r3 === r) return qDone(QUESTS[i]); return false; }
+  function rewardName(r) {
+    var e = EMOTES.filter(function (x) { return x[0] === r; })[0]; if (e) return e[2] + " emote " + e[1];
+    var f = FRIENDS.filter(function (x) { return x[0] === r; })[0]; if (f) return f[1];
+    var o = OUTFITS.filter(function (x) { return x[0] === r; })[0]; if (o) return o[1];
+    var su = SUITS.filter(function (x) { return "suit_" + x[0] === r; })[0]; if (su) return su[1] + " outfit";
+    return { naps: "Nap buddies scene", bracelet: "White star bracelet 🤍" }[r] || r;
+  }
   function questFor(r) { for (var i = 0; i < QUESTS.length; i++) if (QUESTS[i].r === r) return QUESTS[i].t; return ""; }
   var celebQ = [];
   function checkQuests() {
@@ -1531,6 +1650,34 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("img")); }; img.src = url;
     });
   }
+  function holly(x, cx, cy, k) {
+    x.save(); x.translate(cx, cy); x.scale(k, k); x.fillStyle = "#2e7d32"; x.strokeStyle = "#1b5e20"; x.lineWidth = 2;
+    [[-14, 0, -0.5], [14, 0, 0.5]].forEach(function (l) { x.save(); x.translate(l[0], l[1]); x.rotate(l[2]); x.beginPath(); x.ellipse(0, 0, 16, 7, 0, 0, Math.PI * 2); x.fill(); x.stroke(); x.restore(); });
+    x.fillStyle = "#d62828"; [[0, -4], [-5, 4], [5, 4]].forEach(function (b) { x.beginPath(); x.arc(b[0], b[1], 5, 0, Math.PI * 2); x.fill(); });
+    x.restore();
+  }
+  function composeMoment(file, frame) {
+    return squareImg(file, 720, 0.86).then(function (src) {
+      if (frame !== "xmas") return squareImg(file, 240, 0.7).then(function (th) { return [src, th]; });
+      return new Promise(function (res, rej) {
+        var img = new Image();
+        img.onload = function () {
+          var N = 720, c = document.createElement("canvas"); c.width = c.height = N; var x = c.getContext("2d");
+          x.fillStyle = "#fffaf3"; x.fillRect(0, 0, N, N);
+          x.save(); x.beginPath(); x.rect(0, 0, N, N); x.rect(26, 26, N - 52, N - 52); x.clip("evenodd");
+          for (var i = -N, k = 0; i < N * 2; i += 30, k++) { x.fillStyle = k % 2 ? "#d62828" : "#fffaf3"; x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 15, 0); x.lineTo(i + 15 - N, N); x.lineTo(i - N, N); x.fill(); }
+          x.restore();
+          x.drawImage(img, 0, 50, 720, 620, 60, 56, 600, 516);
+          x.fillStyle = "#1b5e20"; x.textAlign = "center"; x.font = "bold 44px 'Segoe Print','Bradley Hand','Comic Sans MS',cursive"; x.fillText("Merry Christmas", N / 2, 642);
+          holly(x, 86, 82, 1.4); holly(x, 634, 612, 1.4);
+          x.fillStyle = "#ffffff"; x.font = "20px serif"; [[13, 160], [13, 400], [706, 260], [706, 520], [240, 17], [480, 17], [360, 706]].forEach(function (pt) { x.fillText("❄", pt[0], pt[1] + 7); });
+          var t = document.createElement("canvas"); t.width = t.height = 240; t.getContext("2d").drawImage(c, 0, 0, 240, 240);
+          res([c.toDataURL("image/jpeg", 0.82), t.toDataURL("image/jpeg", 0.72)]);
+        };
+        img.onerror = rej; img.src = src;
+      });
+    });
+  }
   function posterImg(file) {
     return new Promise(function (res, rej) {
       var url = URL.createObjectURL(file), img = new Image();
@@ -1603,7 +1750,57 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     return '<section class="card" id="tArcade"><h2>🎮 Odyssey Voyage</h2><div class="note" style="margin:-6px 0 10px">Sail with ' + esc(friendName(S.friend)) + "! Drag left and right to catch coins 🪙, hearts 💗 and stars ⭐ (+3). Dodge Zeus's lightning ⚡ and the rocks 🪨. Best: " + (g.best || 0) + "</div>" +
       '<div class="gamebox" id="gameBox"><canvas id="gameCv"></canvas><div class="gplayer" id="gPlayer">' + look(S.friend) + '</div><div class="ghud"><span id="gScore">0</span><span id="gLives">💗💗💗</span></div>' +
       '<div class="gover" id="gOver"><div><b>⛵ Ready to sail?</b><div style="margin:8px 0 14px">Score 100 to win Odyssey Bunny 🛡️</div><button class="btn" type="button" data-act="gameGo">Start</button></div></div></div></section>' +
+      '<section class="card" id="tTower"><h2>🎁 Present Tower</h2><div class="note" style="margin:-6px 0 10px">Tap to drop each present. Only the part that lands on the stack stays! Best: ' + ((S.game2 || {}).best || 0) + "</div>" +
+      '<div class="gamebox towerbox" id="towerBox"><canvas id="towerCv"></canvas><div class="gplayer" id="tPlayer" style="bottom:auto;top:0;width:56px;height:56px">' + look(S.friend) + '</div><div class="ghud"><span id="tScore">0</span><span>🎄</span></div>' +
+      '<div class="gover" id="tOver"><div><b>🎁 Stack the presents!</b><div style="margin:8px 0 14px">Stack 10 and 25 for Christmas rewards</div><button class="btn" type="button" data-act="towerGo">Start</button></div></div></div></section>' +
       '<section class="card"><h3>Your voyages</h3><div class="stat">' + (g.played || 0) + " games · best " + (g.best || 0) + " · " + fmtNum(g.total || 0) + " points in total</div></section>";
+  }
+  var TOWER = null;
+  function startTower() {
+    var box = $("towerBox"), cv = $("towerCv"), pl = $("tPlayer"); if (!box) return;
+    var W = box.clientWidth, H = box.clientHeight, dpr = window.devicePixelRatio || 1, ctx = cv.getContext("2d"), BH = 26;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    $("tOver").hidden = true;
+    var cols = ["#e53935", "#43a047", "#fbc02d", "#1e88e5", "#8e24aa", "#f06292"];
+    var T = TOWER = { stack: [{ x: W * 0.2, w: W * 0.6 }], cur: { x: 0, w: W * 0.6, dir: 1 }, speed: 130, score: 0, cam: 0, last: performance.now(), spark: 0 };
+    var drop = function () {
+      if (T !== TOWER) return;
+      var top = T.stack[T.stack.length - 1], c = T.cur;
+      if (Math.abs(c.x - top.x) < 4) c.x = top.x, T.spark = 0.6;
+      var l = Math.max(c.x, top.x), r = Math.min(c.x + c.w, top.x + top.w);
+      if (r - l <= 3) { endTower(T.score); return; }
+      T.stack.push({ x: l, w: r - l }); T.score++; $("tScore").textContent = T.score;
+      T.speed += 7; T.cur = { x: T.score % 2 ? -(r - l) * 0.5 : W - (r - l) * 0.5, w: r - l, dir: T.score % 2 ? 1 : -1 };
+    };
+    box.onpointerdown = function (e) { e.preventDefault(); drop(); };
+    var step = function (now) {
+      if (T !== TOWER || !document.body.contains(box)) return;
+      var dt = Math.min(0.05, (now - T.last) / 1000); T.last = now;
+      var c = T.cur; c.x += c.dir * T.speed * dt;
+      if (c.x + c.w > W + c.w * 0.5) c.dir = -1; if (c.x < -c.w * 0.5) c.dir = 1;
+      var want = Math.max(0, (T.stack.length + 1) * BH - H * 0.55); T.cam += (want - T.cam) * Math.min(1, dt * 6);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(0, H - 14 + T.cam, W, 40);
+      var drawBox = function (x, y, w, i) {
+        ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(x, y, w, BH - 2);
+        ctx.fillStyle = "#ffe08a"; ctx.fillRect(x + w / 2 - 3, y, 6, BH - 2); ctx.fillRect(x, y + BH / 2 - 3, w, 5);
+      };
+      for (var i = 0; i < T.stack.length; i++) { var b = T.stack[i]; drawBox(b.x, H - 40 - i * BH + T.cam, b.w, i); }
+      var cy = H - 40 - T.stack.length * BH + T.cam; drawBox(c.x, cy, c.w, T.stack.length);
+      if (T.spark > 0) { T.spark -= dt; ctx.font = "22px serif"; ctx.textAlign = "center"; ctx.fillText("✨ perfect!", W / 2, cy - 14); }
+      var tb = T.stack[T.stack.length - 1]; pl.style.transform = "translate(" + (tb.x + tb.w / 2 - 28) + "px," + (H - 40 - (T.stack.length - 1) * BH + T.cam - 54) + "px)";
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function endTower(score) {
+    TOWER = null;
+    var g2 = S.game2 || (S.game2 = { played: 0, best: 0, total: 0, days: [] }), g = S.game || (S.game = { played: 0, best: 0, total: 0, days: [], hd: "", hn: 0 }), t = iso(new Date()), nb = score > (g2.best || 0);
+    g2.played++; g2.best = Math.max(g2.best || 0, score); g2.total += score; if (g2.days.indexOf(t) < 0) g2.days.push(t);
+    if (g.hd !== t) { g.hd = t; g.hn = 0; }
+    var earn = Math.min(5, Math.floor(score / 5), 15 - (g.hn || 0)); if (earn > 0) { g.hn += earn; addHearts(earn); }
+    var ov = $("tOver"); if (ov) { ov.hidden = false; ov.innerHTML = "<div><b>" + (nb ? "New best! 🏆" : "Oops, it toppled! 🎁") + '</b><div style="margin:8px 0 14px">' + score + " presents" + (earn > 0 ? " · +" + earn + " 💗" : "") + '</div><button class="btn" type="button" data-act="towerGo">Stack again</button></div>'; }
+    markActive(); checkQuests(); save(); renderRail(); renderStreak(); if (modal) renderModal();
   }
   var GAME = null;
   function startGame() {
@@ -1711,7 +1908,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     }).join("") + "</div>" : '<div class="empty">no angel numbers yet ✨</div>') + "</section>";
     return h;
   }
-  function look(ch, nap) { return '<div class="petprev' + (nap ? " nap" : "") + '" data-spooky="' + (hallo() ? 1 : 0) + '" data-char="' + ch + '" data-suit="' + (nap ? "" : liveSuit(ch)) + '" data-acc="' + (nap ? "" : S.acc || "") + '" data-outfit="' + (nap ? "none" : S.outfit) + '" data-buddy="' + (nap ? 1 : 0) + '">' + prevSVG(nap ? "sleep" : "happy", ch) + "</div>"; }
+  function look(ch, nap) { return '<div class="petprev' + (nap ? " nap" : "") + '" data-spooky="' + (hallo() ? 1 : 0) + '" data-xmas="' + (xmas() ? 1 : 0) + '" data-char="' + ch + '" data-suit="' + (nap ? "" : liveSuit(ch)) + '" data-acc="' + (nap ? "" : S.acc || "") + '" data-outfit="' + (nap ? "none" : S.outfit) + '" data-buddy="' + (nap ? 1 : 0) + '">' + prevSVG(nap ? "sleep" : "happy", ch) + "</div>"; }
   function vFriends() {
     var md = mood(), others = FRIENDS.filter(function (f) { return f[0] !== S.friend && has(f[0]); });
     var mtxt = { "new": "Say hi to your friend ♡", happy: "Happy and full 😊", hungry: "A little hungry… 🥺", sad: "Missed you so much 🥺 Feed and pet me?" }[md];
@@ -1740,7 +1937,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
   }
   function vQuests() {
     var h = '<section class="card" id="tQuests"><h2>Quests</h2><div class="note" style="margin:-6px 0 6px">Little goals, little surprises ♡</div>';
-    QUESTS.filter(function (q) { return !q.ev; }).forEach(function (q) { h += questRow(q); });
+    QUESTS.filter(function (q) { return !q.ev && !q.xm; }).forEach(function (q) { h += questRow(q); });
     return h + "</section>";
   }
   function vSettings() {
@@ -1761,7 +1958,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
 
   function renderRail() {
     var open = S.assignments.filter(function (a) { return !a.done; }).length;
-    var items = (VIEW ? [["controls", "ZoZo's controls", ""]] : []).concat(hallo() ? [["event", "🎃 Spooky Season", QUESTS.filter(function (q) { return q.ev && !qDone(q); }).length || "✓"]] : []).concat([["overview", "Overview", ""], ["subjects", "Subjects", S.subjects.length], ["timetable", "Timetable", ""], ["assignments", "Assignments", open || ""], ["exams", "Exams", S.exams.length || ""], ["grades", "Grades", ""], ["photos", "Photos", photos.length || ""], ["notes", "Notes", S.notes.length || ""], ["angels", "Angel numbers", (S.angels || []).length || ""], ["coupons", "Coupons", (S.coupons || []).filter(function (c) { return !c.used; }).length || ""], ["focus", "Focus timer", S.focus ? "⏱️" : ""], ["moments", "Moments 📸", ""], ["arcade", "Arcade 🎮", ""], ["outfits", "Outfits 👗", ""], ["songs", "Songs 🎵", ""], ["movies", "Movies 🎬", ""], ["friends", "Friends", ""], ["quests", "Quests", QUESTS.filter(function (q) { return !q.ev && qDone(q); }).length + "/" + QUESTS.filter(function (q) { return !q.ev; }).length], ["settings", "Settings", ""]]);
+    var items = (VIEW ? [["controls", "ZoZo's controls", ""]] : []).concat(xmas() ? [["xmas", "🎄 Christmas", QUESTS.filter(function (q) { return q.xm && !qDone(q); }).length || "✓"]] : []).concat(hallo() ? [["event", "🎃 Spooky Season", QUESTS.filter(function (q) { return q.ev && !qDone(q); }).length || "✓"]] : []).concat([["overview", "Overview", ""], ["subjects", "Subjects", S.subjects.length], ["timetable", "Timetable", ""], ["assignments", "Assignments", open || ""], ["exams", "Exams", S.exams.length || ""], ["grades", "Grades", ""], ["photos", "Photos", photos.length || ""], ["notes", "Notes", S.notes.length || ""], ["angels", "Angel numbers", (S.angels || []).length || ""], ["coupons", "Coupons", (S.coupons || []).filter(function (c) { return !c.used; }).length || ""], ["focus", "Focus timer", S.focus ? "⏱️" : ""], ["moments", "Moments 📸", ""], ["arcade", "Arcade 🎮", ""], ["outfits", "Outfits 👗", ""], ["songs", "Songs 🎵", ""], ["movies", "Movies 🎬", ""], ["friends", "Friends", ""], ["quests", "Quests", QUESTS.filter(function (q) { return !q.ev && !q.xm && qDone(q); }).length + "/" + QUESTS.filter(function (q) { return !q.ev && !q.xm; }).length], ["settings", "Settings", ""]]);
     var h = '<div class="lbl">My planner</div>';
     items.forEach(function (it) { h += '<button type="button" data-act="tab" data-tab="' + it[0] + '"' + (tab === it[0] ? ' aria-current="page"' : "") + ">" + it[1] + '<span class="n">' + it[2] + "</span></button>"; });
     $("rail").innerHTML = h;
@@ -1787,7 +1984,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     }
     if (modal.t === "moment") {
       var pm = pendingMoment; if (!pm) { modal = null; root.innerHTML = ""; return; }
-      root.innerHTML = '<div class="modal-bg" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-label="New moment"><h2>Your moment 📸</h2><figure class="mom big"><img src="' + pm.img + '" alt=""><input id="momCap" type="text" dir="auto" maxlength="120" placeholder="add a caption…"></figure>' +
+      root.innerHTML = '<div class="modal-bg" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-label="New moment"><h2>Your moment 📸</h2><div class="btns">' + [["classic", "Classic"], ["xmas", "Christmas 🎄"]].map(function (f) { return '<button class="btn sm' + (pm.frame === f[0] ? "" : " ghost") + '" type="button" data-act="momFrame" data-id="' + f[0] + '">' + f[1] + "</button>"; }).join("") + '</div><figure class="mom big"><img src="' + pm.img + '" alt=""><input id="momCap" type="text" dir="auto" maxlength="120" placeholder="add a caption…"></figure>' +
         '<div class="btns"><button class="btn" type="button" data-act="momSend">Send to ' + esc(VIEW ? "her" : SHARE_WITH) + ' ♡</button><button class="btn ghost" type="button" data-act="closemodal">Cancel</button></div></div></div>';
       return;
     }
@@ -1809,6 +2006,12 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       var gg = (ctrl().surprises || []).filter(function (x) { return x.id === modal.id; })[0]; if (!gg) { modal = null; root.innerHTML = ""; return; }
       root.innerHTML = '<div class="modal-bg cele" data-act="closemodal"><div class="confetti">' + (modal.fresh ? confettiHtml() : "") + '</div><div class="cele-box giftm' + (modal.fresh ? " fresh" : "") + '" role="dialog" aria-modal="true" aria-label="Surprise">' +
         '<div class="gbox-wrap"><div class="gbox-big">🎁</div></div><div class="gift-content"><div class="g-emoji">' + esc(gg.emoji || "💝") + "</div><h2>" + esc(gg.title || "A surprise for you") + '</h2><div class="g-msg" dir="auto">' + esc(gg.msg || "") + '</div><div class="stat" style="color:#ffd1e1">from ' + esc(SHARE_WITH) + ' ♡</div><button class="btn" type="button" data-act="closemodal">♡</button></div></div></div>';
+      return;
+    }
+    if (modal.t === "gifted") {
+      root.innerHTML = '<div class="modal-bg cele" data-act="closemodal"><div class="confetti">' + confettiHtml() + '</div><div class="cele-box" role="dialog" aria-modal="true" aria-label="A gift"><div class="cele-char">' + look(S.friend) + "</div><h2>A gift from " + esc(SHARE_WITH) + " 🎁</h2>" +
+        '<div class="rewards">' + (modal.rs || []).map(function (r, i) { return '<div class="reward" style="animation-delay:' + (0.6 + i * 0.25) + 's">' + (REWARD_ICON[r] || "🎁") + "<b>" + esc(rewardName(r)) + "</b></div>"; }).join("") +
+        (modal.hearts ? '<div class="reward" style="animation-delay:' + (0.6 + (modal.rs || []).length * 0.25) + 's">💗<b>+' + modal.hearts + " hearts</b></div>" : "") + '</div><button class="btn" type="button" data-act="closemodal" style="animation:popIn .5s 1.2s both">Thank you ♡</button></div></div>';
       return;
     }
     if (modal.t === "quest") {
@@ -1855,7 +2058,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
   function render() {
     if (VIEW && !S.viewed) { renderRail(); return; }
     renderRail(); renderAlerts(); renderStreak();
-    var v = { overview: vOverview, subjects: vSubjects, timetable: vTimetable, assignments: vAssignments, exams: vExams, grades: vGrades, photos: vPhotos, notes: vNotes, angels: vAngels, coupons: vCoupons, controls: vControls, focus: vFocus, event: vEvent, moments: vMoments, songs: vSongs, movies: vMovies, arcade: vArcade, outfits: vOutfits, friends: vFriends, quests: vQuests, settings: vSettings }[tab];
+    var v = { overview: vOverview, subjects: vSubjects, timetable: vTimetable, assignments: vAssignments, exams: vExams, grades: vGrades, photos: vPhotos, notes: vNotes, angels: vAngels, coupons: vCoupons, controls: vControls, focus: vFocus, event: vEvent, moments: vMoments, songs: vSongs, movies: vMovies, arcade: vArcade, outfits: vOutfits, xmas: vXmas, friends: vFriends, quests: vQuests, settings: vSettings }[tab];
     $("main").innerHTML = (VIEW && (tab === "overview" || tab === "notes") ? viewTools() : "") + (v || vOverview)(); renderModal(); applyLook();
   }
   function commit() { checkQuests(); save(); render(); tick(); }
@@ -1911,8 +2114,10 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     if (a === "streak") { modal = { t: "streak" }; renderModal(); return; }
     if (a === "pushOn") { enablePush(); return; }
     if (a === "gameGo") { startGame(); return; }
+    if (a === "towerGo") { startTower(); return; }
     if (a === "suit") { if (!id || has("suit_" + id)) { S.suit = id; commit(); toast(id ? "Looking good ✨" : "Outfit off"); } return; }
     if (a === "snap") { $("snapIn").click(); return; }
+    if (a === "momFrame") { var pmf = pendingMoment; if (!pmf || pmf.frame === id) return; var capKeep = ($("momCap") || {}).value || ""; composeMoment(pmf.file, id).then(function (r) { pmf.img = r[0]; pmf.thumb = r[1]; pmf.frame = id; renderModal(); if ($("momCap")) $("momCap").value = capKeep; }); return; }
     if (a === "momSend") {
       var pmo = pendingMoment; if (!pmo) return; var cap = ($("momCap").value || "").trim();
       sharedCall("moments_add", { p_img: pmo.img, p_thumb: pmo.thumb, p_cap: cap }, function (newId) {
@@ -1993,6 +2198,9 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
       if (a === "giftopen") { if (!S.opened) S.opened = {}; if (!S.opened[id]) { S.opened[id] = Date.now(); save(); } }
       modal = { t: "gift", id: id, fresh: a === "giftopen" }; render(); return;
     }
+    if (a === "giveR") { if (!CTRL.gifts) CTRL.gifts = []; if (CTRL.gifts.indexOf(id) < 0) CTRL.gifts.push(id); saveCtrl("Gift sent 🎁 She gets it next time she opens the planner"); return; }
+    if (a === "giveH") { var hn = parseInt($("hgN").value, 10); if (!(hn > 0 && hn <= 1000)) { toast("Pick a number from 1 to 1000"); $("hgN").focus(); return; } if (!CTRL.hg) CTRL.hg = []; CTRL.hg.push({ id: "h" + uid(), n: hn, at: Date.now() }); saveCtrl(hn + " 💗 sent!"); return; }
+    if (a === "xmSet") { if (id === "on") CTRL.xmas = true; else if (id === "off") CTRL.xmas = false; else delete CTRL.xmas; saveCtrl("Christmas mode updated 🎄"); return; }
     if (a === "hwSet") { if (id === "on") CTRL.halloween = true; else if (id === "off") CTRL.halloween = false; else delete CTRL.halloween; saveCtrl("Halloween mode updated 🎃"); return; }
     if (a === "cdSave") { var cdd = $("cdDate").value; if (!cdd) { $("cdDate").focus(); return; } CTRL.countdown = { label: $("cdLabel").value.trim() || "Days until I see you ❤️", date: cdd }; saveCtrl("Countdown saved ⏳"); return; }
     if (a === "cdClear") { delete CTRL.countdown; saveCtrl("Countdown removed"); return; }
@@ -2127,7 +2335,8 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
   $("angelIn").addEventListener("change", function (e) { pickAngel(e.target.files[0]); e.target.value = ""; });
   $("snapIn").addEventListener("change", function (e) {
     var f = e.target.files[0]; e.target.value = ""; if (!f) return;
-    Promise.all([squareImg(f, 720, 0.8), squareImg(f, 240, 0.7)]).then(function (r) { pendingMoment = { img: r[0], thumb: r[1] }; modal = { t: "moment" }; renderModal(); }).catch(function () { toast("That picture could not be read."); });
+    var fr = xmas() ? "xmas" : "classic";
+    composeMoment(f, fr).then(function (r) { pendingMoment = { img: r[0], thumb: r[1], file: f, frame: fr }; modal = { t: "moment" }; renderModal(); }).catch(function () { toast("That picture could not be read."); });
   });
   $("posterIn").addEventListener("change", function (e) {
     var f = e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -2172,7 +2381,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     if (!has(S.friend)) S.friend = "bunny";
     if (!has(S.outfit)) S.outfit = "cap";
     petEl.setAttribute("data-char", S.friend); petEl.setAttribute("data-outfit", S.outfit); petEl.setAttribute("data-acc", has(S.acc || "") ? S.acc || "" : "");
-    petEl.setAttribute("data-spooky", hallo() ? "1" : "0"); petEl.setAttribute("data-suit", liveSuit(S.friend)); applySpooky();
+    petEl.setAttribute("data-spooky", hallo() ? "1" : "0"); petEl.setAttribute("data-xmas", xmas() ? "1" : "0"); petEl.setAttribute("data-suit", liveSuit(S.friend)); applySpooky();
     petEl.setAttribute("data-buddy", (S.friend === "kitten" || S.friend === "cat") && has("naps") ? "1" : "0");
     if (PT.fName) setFace(PT.fName);
   }
@@ -2232,6 +2441,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     var sk = streakNow(); if (sk && streak().last !== iso(new Date()) && h >= 16) lines.push("don't lose your " + sk + "-day streak! 🔥", "our streak! do one thing today? 🔥");
     lines = lines.concat(["you've got this" + n + " ♡", "drink some water 💧", "proud of you ♡", "one step at a time 🌸", "take a little break? ☕", "you're doing great" + n + "!"]);
     if (hallo()) lines.push("happy spooky season 🎃", "boo! 👻", "trick or treat? 🍬");
+    if (xmas()) lines.push("merry christmas! 🎄", "is it snowing? ❄️", "hot chocolate time ☕");
     if (h >= 23 || h < 4) lines.push("it's late… go to sleep 🌙"); else if (h < 11) lines.push("good morning" + n + " ☀️");
     say(pick(lines), 3200); PT.next = 3500 + Math.random() * 3000;
   }
@@ -2258,7 +2468,9 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     e_boo: ["hop", "angry", "BOO! 👻", ["👻", "💀"]], e_trick: ["hop", "kiss", "trick or treat! 🍬", ["🍬", "🍭", "🎃"]],
     e_spooky: ["dance", "happy", "spooky dance 💀", ["💀", "🦇", "🎃"]],
     e_fight: ["fighting", "angry", "for Ithaca! ⚔️", ["⚔️", "✨", "🛡️"]], e_quill: ["writing", "happy", "dear " + SHARE_WITH + "… ✒️", ["✒️", "📜", "♡"]],
-    e_game: ["gaming", "happy", "one more round! 🎮", ["🎮", "⭐", "✨"]]
+    e_game: ["gaming", "happy", "one more round! 🎮", ["🎮", "⭐", "✨"]],
+    e_snow: ["waving", "happy", "snowball fight! ❄️", ["❄️", "⚪", "✨"]], e_gift: ["unwrap", "kiss", "a present for me?! 🎁", ["🎁", "✨", "💝"]],
+    e_jingle: ["dance", "happy", "jingle all the way 🔔", ["🔔", "🎶", "⭐"]]
   };
   var himEl = null;
   function playEmote(id) {
@@ -2282,7 +2494,7 @@ table.tt select.none { color: var(--muted); background: var(--bg); border-style:
     PT.st = "duo"; PT.duoId = id; PT.duoWho = who; PT.t = id === "e_makeout" ? 7000 : 4600; PT.hT = 0; PT.duoSx = sx; PT.duoArr = false;
     PT.tg = null; PT.after = null; PT.sleepGet = null; zEl.hidden = true; PT.y = restY(); setCls("idle"); setFace("happy");
     say(id === "play" ? friendName(who) + "! ✨" : id === "e_makeout" ? SHARE_WITH + "!! 😳" : SHARE_WITH + "! 🤗", 1600);
-    himEl = document.createElement("div"); himEl.className = "duo walk"; himEl.setAttribute("data-char", who); himEl.setAttribute("data-outfit", "none"); himEl.setAttribute("data-spooky", hallo() ? "1" : "0");
+    himEl = document.createElement("div"); himEl.className = "duo walk"; himEl.setAttribute("data-char", who); himEl.setAttribute("data-outfit", "none"); himEl.setAttribute("data-spooky", hallo() ? "1" : "0"); himEl.setAttribute("data-xmas", xmas() ? "1" : "0");
     himEl.innerHTML = '<div class="duo-flip" style="width:100%;height:100%;transform:scaleX(' + (fromLeft ? 1 : -1) + ')"><div class="duo-body">' + prevSVG("happy", who) + "</div></div>";
     himEl.style.width = himEl.style.height = s + "px"; himEl.style.transform = "translate(" + sx + "px," + PT.y + "px)"; layer.appendChild(himEl);
     var lean = (fromLeft ? -1 : 1) * (id === "e_makeout" ? 14 : id === "play" ? 0 : 9);
